@@ -34,7 +34,50 @@ final class PetView: NSView {
     override func mouseDragged(with e:NSEvent) { guard let w=window else{return}; dragging=true; let p=NSEvent.mouseLocation; w.setFrameOrigin(NSPoint(x:p.x-dragOffset.x,y:p.y-dragOffset.y)); mood = .held; needsDisplay=true }
     override func mouseUp(with e:NSEvent) { if dragging { dragging=false; act(.wave,2,"在这里陪你～") } else { act(.laugh,Double(max(1,laughs.count))/20,"哈哈哈哈哈哈！") } }
     override func rightMouseDown(with e:NSEvent) { let m=NSMenu(); func item(_ title:String,_ action:Selector) { let i=NSMenuItem(title:title,action:action,keyEquivalent:""); i.target=self; m.addItem(i) }; item("捧腹大笑",#selector(laugh)); item("打个招呼",#selector(wave)); item("耍个宝",#selector(happy)); m.addItem(.separator()); let roam=NSMenuItem(title:"自由散步",action:#selector(toggleRoam),keyEquivalent:""); roam.target=self; roam.state=roaming ? .on:.off; m.addItem(roam); item(mood == .sleep ? "醒醒啦":"睡一会儿",#selector(sleep)); let sizes=NSMenuItem(title:"大小",action:nil,keyEquivalent:""); let sub=NSMenu(); for (label,value) in [("小只",0.75),("标准",1.0),("大只",1.35)] { let i=NSMenuItem(title:label,action:#selector(setSize(_:)),keyEquivalent:""); i.target=self; i.representedObject=value; sub.addItem(i) }; m.setSubmenu(sub,for:sizes); m.addItem(sizes); let bi=NSMenuItem(title:"显示文字气泡",action:#selector(toggleBubbles),keyEquivalent:""); bi.target=self; bi.state=bubbles ? .on:.off; m.addItem(bi); item("回到屏幕右下角",#selector(home)); m.addItem(.separator()); item("退出奶龙",#selector(quit)); m.popUp(positioning:nil,at:convert(e.locationInWindow,from:nil),in:self) }
-    @objc func laugh(){act(.laugh,Double(max(1,laughs.count))/20,"哈哈哈哈哈哈！")} @objc func wave(){act(.wave,2.5,"嗨，今天也要开心！")} @objc func happy(){act(.happy,2.5,"略略略～")} @objc func sleep(){if mood == .sleep {wave()} else {act(.sleep,1e9,"Z z z…")}} @objc func toggleRoam(){roaming.toggle();act(.idle,4,roaming ? "出去溜达一下～":"乖乖待在这里。")} @objc func toggleBubbles(){bubbles.toggle();UserDefaults.standard.set(bubbles,forKey:"showBubbles");needsDisplay=true} @objc func setSize(_ sender:NSMenuItem){guard let n=sender.representedObject as? Double,let w=window else{return};scale=n;let bottom=w.frame.minY;w.setContentSize(NSSize(width:260*n,height:310*n));w.setFrameOrigin(NSPoint(x:w.frame.minX,y:bottom));needsDisplay=true} @objc func home(){guard let w=window,let s=w.screen ?? NSScreen.main else{return};w.setFrameOrigin(NSPoint(x:s.visibleFrame.maxX-w.frame.width-28,y:s.visibleFrame.minY))} @objc func quit(){NSApp.terminate(nil)}
+    @objc func laugh() {
+        act(.laugh, Double(max(1, laughs.count)) / 20, "哈哈哈哈哈哈！")
+    }
+
+    @objc func wave() {
+        act(.wave, 2.5, "嗨，今天也要开心！")
+    }
+
+    @objc func happy() {
+        act(.happy, 2.5, "略略略～")
+    }
+
+    @objc func sleep() {
+        if mood == .sleep { wave() } else { act(.sleep, 1e9, "Z z z…") }
+    }
+
+    @objc func toggleRoam() {
+        roaming.toggle()
+        act(.idle, 4, roaming ? "出去溜达一下～" : "乖乖待在这里。")
+    }
+
+    @objc func toggleBubbles() {
+        bubbles.toggle()
+        UserDefaults.standard.set(bubbles, forKey: "showBubbles")
+        needsDisplay = true
+    }
+
+    @objc func setSize(_ sender: NSMenuItem) {
+        guard let n = sender.representedObject as? Double, let w = window else { return }
+        scale = n
+        let bottom = w.frame.minY
+        w.setContentSize(NSSize(width: 260 * n, height: 310 * n))
+        w.setFrameOrigin(NSPoint(x: w.frame.minX, y: bottom))
+        needsDisplay = true
+    }
+
+    @objc func home() {
+        guard let w = window, let s = w.screen ?? NSScreen.main else { return }
+        w.setFrameOrigin(NSPoint(x: s.visibleFrame.maxX - w.frame.width - 28, y: s.visibleFrame.minY))
+    }
+
+    @objc func quit() {
+        NSApp.terminate(nil)
+    }
 }
 
 final class App: NSObject, NSApplicationDelegate {
