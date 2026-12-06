@@ -1,0 +1,23 @@
+name: Build macOS app
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '**'
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Apple Silicon app
+        run: bash build.sh
+      - name: Package app
+        run: ditto -c -k --sequesterRsrc --keepParent Nailong-macOS.app Nailong-macOS.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Nailong-macOS-arm64
+          path: Nailong-macOS.zip
+          if-no-files-found: error
+          retention-days: 14

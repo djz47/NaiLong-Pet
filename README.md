@@ -1,6 +1,6 @@
 # mac 版奶龙桌宠
 
-这个文件夹包含构建 macOS 版奶龙桌宠所需的源码、脚本和角色图片。适用于 macOS 12 或更新版本；构建出的 App 同时支持 Apple 芯片和 Intel Mac。
+这个文件夹包含构建 macOS 版奶龙桌宠所需的源码、脚本和角色图片。适用于 macOS 12 或更新版本；。
 
 ## 在 Mac 上直接构建
 
@@ -23,7 +23,7 @@
 
 ## 通过 GitHub 云端构建
 
-把本文件夹中的**所有内容**上传到一个 GitHub 仓库的根目录（包括隐藏的 `.github` 文件夹），然后在仓库的 Actions 页面运行「Build macOS app」。构建成功后，从该次运行的 Artifacts 下载 `Nailong-macOS.zip`。下载产物保留 14 天。
+在仓库的 Actions 页面运行「Build macOS app」。构建成功后，从该次运行的 Artifacts 下载 `Nailong-macOS.zip（Apple Silicon / arm64）`。下载产物保留 14 天。
 
 ## 使用方式
 
